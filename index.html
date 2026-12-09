@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepbi Lite</title>
+
+    <link rel="stylesheet" href="__pycache_.css">
+    
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h2>Nepbi Lite</h2>
+        <p>Please login to continue.</p>
+
+        <form id="loginForm">
+
+            <input 
+                type="text" 
+                id="username" 
+                placeholder="Enter Username" 
+                required
+            >
+
+            <input 
+                type="password" 
+                id="password" 
+                placeholder="Enter Password" 
+                required
+            >
+
+            <button type="submit">Log In</button>
+
+            <p id="message"></p>
+
+        </form>
+        
+
+    </div>
+
+    <div id="siteContent" style="display: none;">
+    <a href="https://www.facebook.com/seaneilfrance.solamo.5"><h1 class="title"><i>Nepbi lite</i></h1></a>
+
+    <button class="logout" id="logoutBtn">Log Out</button>
+    <hr>
+
+    <header class="profile-header">
+        <img src="forever.jpg" class="back-img" alt="Cover photo">
+        <div class="profile-details">
+            <img src="Sean Profile.jpg" class="front-img" alt="Sean Solamo">
+            <h2 class="name">Sean Solamo</h2>
+            <h3 class="friends">Friends: 11 mutuals</h3>
+
+            
+        </div>
+
+<!-- Profile Story -->
+<div class="story-profile" onclick="openStory()" role="button" tabindex="0" onkeydown="if (event.key === 'Enter' || event.key === ' ') openStory()">
+
+    <div class="story-border">
+        <img src="images/profile.jpg" alt="My Profile" onerror="this.src='Sean Profile.jpg'">
+    </div>
+
+</div>
+
+<!-- Story Viewer -->
+<div class="story-viewer" id="storyViewer" onclick="closeStoryOnBackdrop(event)">
+
+    <div class="story-content">
+
+        <div class="story-progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <button class="close-story" onclick="closeStory()" aria-label="Close story">×</button>
+
+        <img id="storyImage" src="kalbo.jpg" alt="My Story" onerror="this.src='kalbo.jpg'">
+        <img id="storyImage" src="kinis.jpg" alt="My Story" onerror="this.src='kinis.jpg'">
+        <img id="storyImage" src="cripy.webp" alt="My Story" onerror="this.src='cripy.webp'">
+
+        <button class="next-story" onclick="nextStory()" aria-label="Next story">›</button>
+
+    </div>
+
+</div>
+
+        <div class="music-card">
+            <img src="supernatural.jpg" class="music-poster">
+            <audio id="myMusic" preload="metadata" loop>
+                <source src="Ariana%20Grande%20-%20supernatural%20(live%20version).mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+            </audio>
+            <button class="play-btn" onclick="playMusic()" aria-label="Play music" type="button">
+                ▶
+            </button>
+        </div>
+        <div class="title-music">
+            <h3 class="m1">Supernatural</h3>
+            <h4 class="m2">Ariana Grande</h4>
+        </div>
+
+        <div class="like-container">
+            <button class="heart-btn" id="heartBtn" aria-label="Like" aria-pressed="false">
+                ♥
+            </button>
+            <span id="likeCount">0</span>
+        </div>
+
+    </header>
+    
+    <nav class="menu">
+        <a href="#profile" data-page="profile">Profile</a>
+        <a href="#habits" data-page="habits">Habits</a>
+        <a href="#photos" data-page="photos">Photos</a>
+    </nav>
+
+    <main class="all">
+        <div id="profile" class="page">
+            <h2>Profile</h2>
+            <p>Welcome to my profile!</p>
+            <h3>Age: 18</h3>
+            <h3>Birthday: Aug 12, 2008</h3>
+            <h3>Email: seaneilsolamo@gmail.com</h3>
+            <div class="mephoto" id="mypic">
+                <button class="me" onclick="nextme()" aria-label="nextme"><img src="me 1.jpg"></button>
+                <button class="me" onclick="nextme()" aria-label="nextme"><img src="me 2.jpg"></button>
+                <button class="me" onclick="nextme()" aria-label="nextme"><img src="me 3.jpg"></button>
+                <button class="me" onclick="nextme()" aria-label="nextme"><img src="me 4.jpg"></button>
+                <button class="me" onclick="nextme()" aria-label="nextme"><img src="me 5.jpg"></button>
+                <button class="me" onclick="nextme()" aria-label="nextme"><img src="me 6.jpg"></button>
+                <button class="me" onclick="nextme()" aria-label="nextme"><img src="me 7.jpg"></button>
+                <button class="me" onclick="nextme()" aria-label="nextme"><img src="me 8.jpg"></button>
+                
+            </div>
+            <p class="me-counter" id="picCounter">1/8</p>
+
+        </div>
+
+        <div id="habits" class="page">
+            <h2>Habits</h2>
+            <div class="gallery">
+                <div class="image-1">
+                    <img src="portrate.jpg" alt="Painting portrait">
+                    <div class="overlay">
+                        <h2>Painting</h2>
+                        <p>I'll try to paint everything because that's my passion.</p>
+                    </div>
+                </div>
+                <div class="image-2">
+                    <img src="digitalart.png" alt="Digital art">
+                    <div class="overlay">
+                        <h2>Digital art</h2>
+                        <p>I try digital art because art can also be made through technology.</p>
+                    </div>
+                </div>
+                <div class="image-3">
+                    <img src="painting.jpg" alt="Painting">
+                    <div class="overlay">
+                        <h2>First painting</h2>
+                        <p>I'll share the first painting I ever made.</p>
+                    </div>
+                </div>
+                <div class="image-4">
+                    <img src="wicked.jpg" alt="Artwork">
+                    <div class="overlay">
+                        <h2>Watching movies</h2>
+                        <p>Wicked is my favorite Ariana Grande movie, and I watch more movies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="photos" class="page">
+            <h2>Photos</h2>
+            <div class="gallery">
+                <img src="coffevie.jpg" alt="Coffee view">
+                <img src="mobile game.jpg" alt="Mobile game">
+                <img src="movie.jpg" alt="Movie">
+                <img src="starbucks.jpg" alt="Starbucks">
+            </div>
+        </div>
+    </main>
+    </sdiv>
+
+    <script>
+
+const storyImages = Array.from(document.querySelectorAll(".story-content img"));
+const stories = storyImages.map(function (image) {
+    return image.getAttribute("src") || image.src;
+});
+
+storyImages.forEach(function (image, index) {
+    image.removeAttribute("id");
+    image.classList.add("story-slide");
+    image.style.display = "none";
+});
+
+let currentStory = 0;
+let storyTimer;
+let progressTimer;
+
+function openStory() {
+    currentStory = 0;
+    document.getElementById("storyViewer").style.display = "flex";
+    showStory();
+}
+
+function showStory() {
+    clearTimeout(storyTimer);
+    clearInterval(progressTimer);
+
+    storyImages.forEach(function (image, index) {
+        image.style.display = index === currentStory ? "block" : "none";
+    });
+
+    let progress = 0;
+    const bar = document.getElementById("progressBar");
+    bar.style.width = "0%";
+
+    progressTimer = setInterval(function() {
+        progress += 1;
+        bar.style.width = progress + "%";
+    }, 50);
+
+    storyTimer = setTimeout(nextStory, 4000);
+}
+
+function nextStory() {
+    currentStory++;
+
+    if (currentStory >= stories.length) {
+        closeStory();
+        return;
+    }
+
+    showStory();
+}
+
+function closeStory() {
+    clearTimeout(storyTimer);
+    clearInterval(progressTimer);
+    document.getElementById("storyViewer").style.display = "none";
+}
+
+function closeStoryOnBackdrop(event) {
+    if (event.target.id === "storyViewer") {
+        closeStory();
+    }
+}
+
+const loginForm = document.getElementById("loginForm");
+const siteContent = document.getElementById("siteContent");
+
+function showSiteContent() {
+    document.querySelector(".login-container").style.display = "none";
+    siteContent.style.display = "block";
+}
+
+if (sessionStorage.getItem("solamoLoggedIn") === "true") {
+    showSiteContent();
+}
+
+loginForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const message = document.getElementById("message");
+
+    // Example username and password
+    if (username === "Sean" && password === "2008") {
+
+        message.textContent = "Login successful!";
+
+        message.style.color = "green";
+        sessionStorage.setItem("solamoLoggedIn", "true");
+        showSiteContent();
+
+    } else {
+
+        message.textContent = "Incorrect username or password.";
+
+        message.style.color = "red";
+
+    }
+
+});
+
+
+const logoutBtn = document.getElementById("logoutBtn");
+
+if (logoutBtn) {
+
+    logoutBtn.addEventListener("click", function() {
+        sessionStorage.removeItem("solamoLoggedIn");
+        siteContent.style.display = "none";
+        document.querySelector(".login-container").style.display = "block";
+        loginForm.reset();
+        document.getElementById("message").textContent = "";
+
+    });
+
+}
+
+
+
+        function showPage(pageId) {
+            const validPage = document.getElementById(pageId) ? pageId : 'profile';
+
+            document.querySelectorAll('.page').forEach(function (page) {
+                page.classList.toggle('active', page.id === validPage);
+            });
+
+            document.querySelectorAll('.menu a').forEach(function (link) {
+                link.classList.toggle('active', link.dataset.page === validPage);
+            });
+
+            history.replaceState(null, '', '#' + validPage);
+        }
+
+        document.querySelectorAll('.menu a').forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                showPage(link.dataset.page);
+            });
+        });
+
+        showPage(window.location.hash ? window.location.hash.slice(1) : 'profile');
+
+        window.addEventListener('hashchange', function () {
+            showPage(window.location.hash.slice(1));
+        });
+
+        const carousel = document.getElementById("mypic");
+        const counter = document.getElementById("picCounter");
+
+        let currentme= 0;
+        let isAnimating = false;
+
+        const cards = Array.from(
+            carousel.querySelectorAll(".me")
+        );
+
+        function updateCarousel() {
+
+            cards.forEach((card, index) => {
+
+                if (card.classList.contains("leaving")) return;
+
+                card.classList.remove("active", "next", "back");
+
+                let position =
+                    (index - currentme + cards.length) % cards.length;
+
+                if (position === 0) {
+                    card.classList.add("active");
+                }
+                else if (position === 1) {
+                    card.classList.add("next");
+                }
+                else {  
+                    card.classList.add("back");
+                }
+
+            });
+
+    counter.textContent =
+        `${currentme + 1} / ${cards.length}`;
+}
+
+function nextme() {
+
+    if (isAnimating) return;
+
+    isAnimating = true;
+
+    const currentCard = cards[currentme];
+
+    currentCard.classList.add("leaving");
+
+    currentme = (currentme + 1) % cards.length;
+
+    updateCarousel();
+
+    let finished = false;
+    let fallbackTimer;
+    function finishTransition(event) {
+        if (finished || (event && (event.target !== currentCard || event.propertyName !== "transform"))) return;
+        finished = true;
+        clearTimeout(fallbackTimer);
+        currentCard.removeEventListener("transitionend", finishTransition);
+        currentCard.classList.remove("leaving");
+        updateCarousel();
+        isAnimating = false;
+    }
+
+    currentCard.addEventListener("transitionend", finishTransition);
+    fallbackTimer = setTimeout(finishTransition, 1000);
+
+}
+
+updateCarousel();
+
+function playMusic() {
+    const music = document.getElementById("myMusic");
+    const button = document.querySelector(".play-btn");
+
+    if (!music || !button) return;
+
+    function showPlaying() {
+        button.textContent = "⏸";
+        button.setAttribute("aria-label", "Pause music");
+    }
+
+    function showPaused() {
+        button.textContent = "▶";
+        button.setAttribute("aria-label", "Play music");
+    }
+
+    if (!music.paused) {
+        music.pause();
+        showPaused();
+        return;
+    }
+
+    // Audio playback must be started by a user gesture in modern browsers.
+    const playResult = music.play();
+    if (playResult && typeof playResult.then === "function") {
+        playResult.then(showPlaying).catch(function () {
+            showPaused();
+            alert("Unable to play the audio file. Check that it is beside index.html and supported by your browser.");
+        });
+    } else {
+        // Older browsers may return no Promise from play().
+        showPlaying();
+    }
+}
+
+
+const heartBtn = document.getElementById("heartBtn");
+const likeCount = document.getElementById("likeCount");
+
+// Replace these placeholders with the web app config from Firebase Console.
+// Firebase Realtime Database is required for likes to sync across devices;
+// localStorage is only a same-device fallback.
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    databaseURL: "https://YOUR_DATABASE_URL",
+    projectId: "YOUR_PROJECT_ID"
+};
+
+const isFirebaseConfigured = !Object.values(firebaseConfig).some(function (value) {
+    return value.includes("YOUR_");
+});
+
+function setupLocalLikes() {
+    let likes;
+
+    try {
+        likes = JSON.parse(localStorage.getItem("solamoLikes")) || {
+            count: 0,
+            liked: false
+        };
+    } catch (error) {
+        likes = { count: 0, liked: false };
+    }
+
+    function render() {
+        likeCount.textContent = likes.count || 0;
+        heartBtn.classList.toggle("liked", Boolean(likes.liked));
+        heartBtn.setAttribute("aria-pressed", String(Boolean(likes.liked)));
+        heartBtn.disabled = false;
+    }
+
+    heartBtn.addEventListener("click", function () {
+        likes.liked = !likes.liked;
+        likes.count = Math.max(0, (likes.count || 0) + (likes.liked ? 1 : -1));
+        localStorage.setItem("solamoLikes", JSON.stringify(likes));
+        render();
+    });
+
+    render();
+}
+
+function setupFirebaseLikes() {
+    heartBtn.disabled = true;
+
+    function loadFirebaseScript(src) {
+        return new Promise(function (resolve, reject) {
+            const existing = document.querySelector('script[src="' + src + '"]');
+            if (existing) {
+                existing.onload = resolve;
+                existing.onerror = reject;
+                if (existing.dataset.loaded === "true") resolve();
+                return;
+            }
+
+            const script = document.createElement("script");
+            script.src = src;
+            script.onload = function () {
+                script.dataset.loaded = "true";
+                resolve();
+            };
+            script.onerror = reject;
+            document.head.appendChild(script);
+        });
+    }
+
+    Promise.resolve()
+        .then(() => loadFirebaseScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"))
+        .then(() => loadFirebaseScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"))
+        .then(() => loadFirebaseScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"))
+        .then(function () {
+            const app = firebase.apps.length
+                ? firebase.app()
+                : firebase.initializeApp(firebaseConfig);
+            const likesRef = app.database().ref("likes");
+
+            return app.auth().signInAnonymously().then(function (credential) {
+                const userId = credential.user.uid;
+
+                likesRef.on("value", function (snapshot) {
+                    const likes = snapshot.val() || { count: 0, users: {} };
+                    const liked = Boolean((likes.users || {})[userId]);
+                    heartBtn.classList.toggle("liked", liked);
+                    heartBtn.setAttribute("aria-pressed", String(liked));
+                    likeCount.textContent = likes.count || 0;
+                    heartBtn.disabled = false;
+                }, function (error) {
+                    console.error("Could not read likes:", error);
+                    setupLocalLikes();
+                });
+
+                heartBtn.addEventListener("click", function () {
+                    heartBtn.disabled = true;
+                    likesRef.transaction(function (likes) {
+                        likes = likes || { count: 0, users: {} };
+                        likes.users = likes.users || {};
+
+                        if (likes.users[userId]) {
+                            delete likes.users[userId];
+                            likes.count = Math.max(0, (likes.count || 0) - 1);
+                        } else {
+                            likes.users[userId] = true;
+                            likes.count = (likes.count || 0) + 1;
+                        }
+                        return likes;
+                    }).finally(function () {
+                        heartBtn.disabled = false;
+                    }).catch(function (error) {
+                        console.error("Could not update shared likes:", error);
+                        heartBtn.disabled = false;
+                    });
+                });
+            });
+        })
+        .catch(function (error) {
+            console.error("Firebase likes setup failed:", error);
+            setupLocalLikes();
+        });
+}
+
+if (isFirebaseConfigured) {
+    setupFirebaseLikes();
+} else {
+    setupLocalLikes();
+}
+
+        
+    </script>
+</body>
+</html>
+
